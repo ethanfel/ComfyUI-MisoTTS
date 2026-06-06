@@ -1,0 +1,6 @@
+transformers>=4.46.0
+safetensors
+tokenizers
+torchaudio
+huggingface_hub
+beautifulsoup4

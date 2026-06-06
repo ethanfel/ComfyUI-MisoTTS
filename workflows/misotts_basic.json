@@ -1,0 +1,152 @@
+{
+  "last_node_id": 3,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MisoTTSModelLoader",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        320,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MISOTTS_MODEL",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-misotts",
+        "Node name for S&R": "MisoTTSModelLoader",
+        "aux_id": "ethanfel/ComfyUI-MisoTTS"
+      },
+      "widgets_values": [
+        "cuda:0",
+        "bfloat16",
+        "MisoLabs/MisoTTS",
+        "unsloth/Llama-3.2-1B"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "MisoTTSGenerate",
+      "pos": [
+        420,
+        60
+      ],
+      "size": [
+        360,
+        360
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MISOTTS_MODEL",
+          "link": 1
+        },
+        {
+          "name": "ref_audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-misotts",
+        "Node name for S&R": "MisoTTSGenerate",
+        "aux_id": "ethanfel/ComfyUI-MisoTTS"
+      },
+      "widgets_values": [
+        "Hello! This is MisoTTS running in ComfyUI.",
+        "",
+        0,
+        0.9,
+        50,
+        30.0,
+        300,
+        1,
+        250,
+        0,
+        "fixed"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "SaveAudio",
+      "pos": [
+        820,
+        60
+      ],
+      "size": [
+        380,
+        130
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 2
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "SaveAudio",
+        "aux_id": "ethanfel/ComfyUI-MisoTTS"
+      },
+      "widgets_values": [
+        "misotts"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "MISOTTS_MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
